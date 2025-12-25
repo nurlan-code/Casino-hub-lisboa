@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CasinoHub Lisboa - #1 Social Casino Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- GLOBAL STYLES & VARIABLES --- */
+        :root {
+            --primary: #10B981;
+            --primary-dark: #059669;
+            --secondary: #3B82F6;
+            --dark: #111827;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-500: #6B7280;
+            --gray-700: #374151;
+            --gray-900: #111827;
+            --white: #FFFFFF;
+            --accent: #F59E0B;
+            --success: #10B981;
+            --radius-md: 8px;
+            --radius-lg: 16px;
+            --radius-full: 9999px;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --transition: all 0.2s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--gray-50);
+            color: var(--gray-700);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-family: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            padding: 0 20px;
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 60px 0;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: var(--dark);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .text-primary {
+            color: var(--primary);
+        }
+
+        .text-accent {
+            color: var(--accent);
+        }
+
+        .text-sm {
+            font-size: 0.875rem;
+        }
+
+        .text-xs {
+            font-size: 0.75rem;
+        }
+
+        .font-bold {
+            font-weight: 700;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: white;
+            border: 1px solid var(--gray-300);
+            color: var(--gray-700);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--gray-50);
+        }
+
+        .btn-link {
+            color: var(--primary);
+            padding: 0;
+        }
+
+        .btn-link:hover {
+            text-decoration: underline;
+        }
+
+        /* --- TICKER --- */
+        .ticker-bar {
+            background: var(--dark);
+            color: white;
+            padding: 8px 0;
+            font-size: 0.85rem;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .ticker-content {
+            display: inline-block;
+            animation: ticker 30s linear infinite;
+        }
+
+        @keyframes ticker {
+            0% {
+                transform: translateX(100%);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        .ticker-item {
+            margin-right: 40px;
+        }
+
+        .ticker-highlight {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--gray-200);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        .header-inner {
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--dark);
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .main-nav {
+            display: none;
+        }
+
+        .main-nav a {
+            margin: 0 16px;
+            font-weight: 500;
+            color: var(--gray-500);
+            font-size: 0.95rem;
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--primary);
+        }
+
+        .header-actions {
+            display: none;
+            gap: 12px;
+        }
+
+        @media(min-width: 992px) {
+
+            .main-nav,
+            .header-actions {
+                display: flex;
+            }
+
+            .mobile-toggle {
+                display: none;
+            }
+        }
+
+        /* --- HERO --- */
+        .hero {
+            background: linear-gradient(135deg, #F0FDF4 0%, #FFFFFF 100%);
+            padding: 80px 0 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 10%, rgba(16, 185, 129, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: white;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--gray-500);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 16px 20px;
+            padding-left: 50px;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-full);
+            box-shadow: var(--shadow-lg);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-500);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 8px;
+            top: 8px;
+            bottom: 8px;
+            padding: 0 24px;
+            border-radius: var(--radius-full);
+        }
+
+        .trust-metrics {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .metric-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            color: var(--gray-700);
+        }
+
+        .metric-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+            color: var(--primary);
+        }
+
+        /* --- CARDS & PLATFORMS --- */
+        .platform-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .platform-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .badge-exclusive {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: var(--accent);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .card-header {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .card-logo {
+            width: 64px;
+            height: 64px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: var(--gray-100);
+        }
+
+        .card-rating {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .bonus-box {
+            background: #ECFDF5;
+            border: 1px dashed var(--primary);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            text-align: center;
+        }
+
+        .bonus-amount {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            display: block;
+        }
+
+        .features-list {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+        }
+
+        .feature-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        /* --- HOW IT WORKS --- */
+        .step-card {
+            text-align: center;
+            padding: 32px;
+            background: white;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--gray-200);
+            height: 100%;
+            transition: var(--transition);
+        }
+
+        .step-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            box-shadow: 0 4px 6px rgba(16, 185, 129, 0.3);
+        }
+
+        /* --- FAQ --- */
+        .faq-item {
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .faq-btn {
+            width: 100%;
+            padding: 20px 0;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-content {
+            display: none;
+            padding-bottom: 24px;
+            color: var(--gray-500);
+            line-height: 1.7;
+        }
+
+        .faq-item.active .faq-content {
+            display: block;
+        }
+
+        .faq-item.active .faq-btn {
+            color: var(--primary);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 80px 0 30px;
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 24px;
+            font-size: 1.1rem;
+        }
+
+        .footer-link {
+            display: block;
+            color: var(--gray-300);
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .footer-link:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .newsletter-input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 12px;
+            border-radius: var(--radius-md);
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        /* Responsive Grid Helpers */
+        .grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .grid-2 {
+            grid-template-columns: 1fr;
+        }
+
+        .grid-3 {
+            grid-template-columns: 1fr;
+        }
+
+        .grid-4 {
+            grid-template-columns: 1fr;
+        }
+
+        @media(min-width: 768px) {
+            .grid-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .grid-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .grid-4 {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            background: white;
+            z-index: 200;
+            transform: translateX(100%);
+            transition: var(--transition);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LIVE TICKER -->
+    <div class="ticker-bar">
+        <div class="ticker-content">
+            <span class="ticker-item">🏆 <span class="ticker-highlight">João M.</span> just won 50,000 Coins on
+                LuckySpins!</span>
+            <span class="ticker-item">🔥 <span class="ticker-highlight">FortunaPlay PT</span> has a new 200% Bonus
+                available.</span>
+            <span class="ticker-item">🎰 New Game Alert: <span class="ticker-highlight">Mega Fire Blaze</span> added to
+                MegaSlots.</span>
+            <span class="ticker-item">💎 <span class="ticker-highlight">Maria S.</span> reached Level 5 VIP
+                status.</span>
+            <span class="ticker-item">🏆 <span class="ticker-highlight">Carlos D.</span> won the Daily
+                Tournament!</span>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="CasinoHub Lisboa" height="70" class="logo-img">
+            </a>
+
+            <nav class="main-nav">
+                <a href="index.html" class="active">Platforms</a>
+                <a href="games.html">Games</a>
+                <a href="guides.html">Guides</a>
+                <a href="news.html">News</a>
+                <a href="compare.html">Compare</a>
+                <a href="tournaments.html">Tournaments</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="btn btn-outline text-sm" onclick="handleLogin()">Log In</button>
+                <button class="btn btn-primary text-sm" onclick="handleSignUp()">Sign Up Free</button>
+            </div>
+
+            <button class="mobile-toggle text-dark" style="font-size: 24px;" onclick="toggleMenu()">☰</button>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU OVERLAY -->
+    <div id="mobileMenu" class="mobile-menu">
+        <div style="display:flex; justify-content:space-between; margin-bottom:40px;">
+            <span class="font-bold text-lg">Menu</span>
+            <button onclick="toggleMenu()"
+                style="font-size:24px; background:none; border:none; cursor:pointer;">&times;</button>
+        </div>
+        <a href="index.html" class="btn btn-link"
+            style="text-align:left; font-size:1.2rem; margin-bottom:16px; display:block;">Platforms</a>
+        <a href="games.html" class="btn btn-link"
+            style="text-align:left; font-size:1.2rem; margin-bottom:16px; display:block;">Games</a>
+        <a href="guides.html" class="btn btn-link"
+            style="text-align:left; font-size:1.2rem; margin-bottom:16px; display:block;">Guides</a>
+        <a href="news.html" class="btn btn-link"
+            style="text-align:left; font-size:1.2rem; margin-bottom:16px; display:block;">News</a>
+        <a href="compare.html" class="btn btn-link"
+            style="text-align:left; font-size:1.2rem; margin-bottom:16px; display:block;">Compare</a>
+        <a href="tournaments.html" class="btn btn-link"
+            style="text-align:left; font-size:1.2rem; margin-bottom:16px; display:block;">Tournaments</a>
+        <a href="about.html" class="btn btn-link"
+            style="text-align:left; font-size:1.2rem; margin-bottom:16px; display:block;">About</a>
+        <a href="contact.html" class="btn btn-link"
+            style="text-align:left; font-size:1.2rem; margin-bottom:16px; display:block;">Contact</a>
+        <div style="margin-top:auto;">
+            <button class="btn btn-primary" style="width:100%;" onclick="handleSignUp()">Sign Up Free</button>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="hero"
+        style="background: linear-gradient(rgba(17, 24, 39, 0.7), rgba(17, 24, 39, 0.8)), url('images/hero-bg.png'); background-size: cover; background-position: center; color: white;">
+        <div class="container">
+            <span class="hero-badge"
+                style="background: rgba(255,255,255,0.1); backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.2);">✨
+                Updated for December 2025</span>
+            <h1 style="color: white; margin-top: 16px;">Lisboa's Premium <span class="text-primary">Social Casino</span>
+                Guide</h1>
+            <p style="color: var(--gray-300);">Explore 50+ verified free-to-play platforms. Spin thousands of slots,
+                compete in tournaments, and enjoy
+                daily bonuses—without spending a cent.</p>
+
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input"
+                    placeholder="Find a platform or game (e.g. 'LuckySpins' or 'Starburst')...">
+                <button class="btn btn-primary search-btn">Search</button>
+            </div>
+
+            <div class="trust-metrics">
+                <div class="metric-item">
+                    <div class="metric-icon">🛡️</div>
+                    <span>100% Risk-Free</span>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-icon">👥</div>
+                    <span>25k+ Players</span>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-icon">✅</div>
+                    <span>Verified Reviews</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS (NEW SECTION) -->
+    <section class="section bg-white">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 60px;">
+                <h2 style="font-size: 2.5rem; margin-bottom: 16px;">Start Playing in Minutes</h2>
+                <p class="text-gray-500">No complicated registrations. Just pure entertainment.</p>
+            </div>
+
+            <div class="grid grid-3">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Choose a Platform</h3>
+                    <p style="margin-top: 12px; color: var(--gray-500);">Browse our verified reviews and select a casino
+                        that fits your style.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Claim Free Coins</h3>
+                    <p style="margin-top: 12px; color: var(--gray-500);">All sites offer generous daily welcome bonuses
+                        of virtual currency.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Spin & Win</h3>
+                    <p style="margin-top: 12px; color: var(--gray-500);">Play top-tier slots and table games for fun and
+                        leaderboard glory.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED PLATFORMS -->
+    <section class="section">
+        <div class="container">
+            <div style="display:flex; justify-content:space-between; align-items:end; margin-bottom:40px;">
+                <div>
+                    <span class="text-primary font-bold text-sm uppercase tracking-wide">Editor's Choice</span>
+                    <h2 style="font-size: 2rem;">Top Rated Platforms</h2>
+                </div>
+                <a href="compare.html" class="btn btn-outline hidden md:flex">View All Platforms →</a>
+            </div>
+
+            <div class="grid grid-3">
+                <!-- Platform 1 -->
+                <div class="platform-card">
+                    <span class="badge-exclusive">#1 Choice</span>
+                    <div class="card-header">
+                        <div class="card-logo"
+                            style="background:#1F2937; color:white; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:1.5rem;">
+                            LS</div>
+                        <div>
+                            <h3 style="font-size:1.2rem;">LuckySpins</h3>
+                            <div class="card-rating">★★★★★ 9.9</div>
+                        </div>
+                    </div>
+                    <div class="bonus-box">
+                        <span class="text-xs font-bold text-primary uppercase">Welcome Offer</span>
+                        <span class="bonus-amount">20,000 Coins Daily</span>
+                    </div>
+                    <div class="features-list">
+                        <div class="feature-row"><span class="text-primary">✓</span> 850+ Premium Slots</div>
+                        <div class="feature-row"><span class="text-primary">✓</span> No Account Needed</div>
+                        <div class="feature-row"><span class="text-primary">✓</span> Instant Mobile Play</div>
+                    </div>
+                    <div style="margin-top:auto; display:flex; gap:12px;">
+                        <a href="platform.html" class="btn btn-primary" style="flex:1;">Play Now</a>
+                        <a href="platform.html" class="btn btn-outline" style="padding:12px;">ℹ</a>
+                    </div>
+                </div>
+
+                <!-- Platform 2 -->
+                <div class="platform-card">
+                    <div class="card-header">
+                        <div class="card-logo"
+                            style="background:#2563EB; color:white; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:1.5rem;">
+                            FP</div>
+                        <div>
+                            <h3 style="font-size:1.2rem;">FortunaPlay</h3>
+                            <div class="card-rating">★★★★★ 9.8</div>
+                        </div>
+                    </div>
+                    <div class="bonus-box">
+                        <span class="text-xs font-bold text-primary uppercase">Welcome Offer</span>
+                        <span class="bonus-amount">15,000 Coins + Spins</span>
+                    </div>
+                    <div class="features-list">
+                        <div class="feature-row"><span class="text-primary">✓</span> 600+ Games</div>
+                        <div class="feature-row"><span class="text-primary">✓</span> Best iOS App</div>
+                        <div class="feature-row"><span class="text-primary">✓</span> 24/7 Live Support</div>
+                    </div>
+                    <div style="margin-top:auto; display:flex; gap:12px;">
+                        <a href="platform.html" class="btn btn-primary" style="flex:1;">Play Now</a>
+                        <a href="platform.html" class="btn btn-outline" style="padding:12px;">ℹ</a>
+                    </div>
+                </div>
+
+                <!-- Platform 3 -->
+                <div class="platform-card">
+                    <div class="card-header">
+                        <div class="card-logo"
+                            style="background:#7C3AED; color:white; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:1.5rem;">
+                            MS</div>
+                        <div>
+                            <h3 style="font-size:1.2rem;">MegaSlots</h3>
+                            <div class="card-rating">★★★★☆ 9.7</div>
+                        </div>
+                    </div>
+                    <div class="bonus-box">
+                        <span class="text-xs font-bold text-primary uppercase">Welcome Offer</span>
+                        <span class="bonus-amount">25,000 Coins</span>
+                    </div>
+                    <div class="features-list">
+                        <div class="feature-row"><span class="text-primary">✓</span> 1,200+ Games</div>
+                        <div class="feature-row"><span class="text-primary">✓</span> Weekly Tournaments</div>
+                        <div class="feature-row"><span class="text-primary">✓</span> Live Social Chat</div>
+                    </div>
+                    <div style="margin-top:auto; display:flex; gap:12px;">
+                        <a href="platform.html" class="btn btn-primary" style="flex:1;">Play Now</a>
+                        <a href="platform.html" class="btn btn-outline" style="padding:12px;">ℹ</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-8 md:hidden">
+                <a href="compare.html" class="btn btn-outline" style="width:100%;">View All Platforms</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION (NEW) -->
+    <section class="section bg-white">
+        <div class="container" style="max-width: 800px;">
+            <div class="text-center mb-12">
+                <h2>Frequently Asked Questions</h2>
+                <p class="text-gray-500">Common questions about social casinos in Portugal.</p>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item active">
+                    <button class="faq-btn" onclick="toggleFaq(this)">
+                        <span>Is it really free to play?</span>
+                        <span>−</span>
+                    </button>
+                    <div class="faq-content">
+                        Yes! All platforms listed on CasinoHub Lisboa are 100% free social casinos. You play with
+                        virtual coins (often called Gold Coins) which have no real monetary value. You cannot win real
+                        money, but you can enjoy the same high-quality games found in real casinos.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-btn" onclick="toggleFaq(this)">
+                        <span>Do I need to register an account?</span>
+                        <span>+</span>
+                    </button>
+                    <div class="faq-content">
+                        Many of our top-rated platforms, like LuckySpins, allow you to play as a "Guest" without any
+                        registration. However, creating an account is often recommended if you want to save your
+                        progress, save your coin balance, and participate in community tournaments.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-btn" onclick="toggleFaq(this)">
+                        <span>Can I play on my mobile phone?</span>
+                        <span>+</span>
+                    </button>
+                    <div class="faq-content">
+                        Absolutely. All platforms we review are optimized for mobile devices. Most have dedicated iOS
+                        and Android apps, or highly responsive mobile websites that work directly in your browser
+                        (Chrome, Safari, etc.).
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-btn" onclick="toggleFaq(this)">
+                        <span>How do I get more coins?</span>
+                        <span>+</span>
+                    </button>
+                    <div class="faq-content">
+                        You typically receive a daily login bonus. Additionally, you can win coins by playing games,
+                        participating in social media giveaways, or joining tournaments. Some platforms also offer
+                        hourly bonuses.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER (ENHANCED) -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="logo" style="color:white; margin-bottom:24px; display:inline-block;">
+                        <img src="images/logo.png" alt="CasinoHub Lisboa" height="60" class="logo-img">
+                    </a>
+                    <p style="color:var(--gray-300); font-size:0.9rem; margin-bottom:24px;">
+                        The #1 destination for Portuguese players looking for safe, fun, and free demo casino
+                        entertainment.
+                    </p>
+                    <div style="display:flex; gap:16px;">
+                        <span style="opacity:0.6;">🐦</span>
+                        <span style="opacity:0.6;">📸</span>
+                        <span style="opacity:0.6;">📘</span>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <a href="index.html" class="footer-link">Top Platforms</a>
+                    <a href="games.html" class="footer-link">Free Slots</a>
+                    <a href="tournaments.html" class="footer-link">Tournaments</a>
+                    <a href="compare.html" class="footer-link">Comparison Tool</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="contact.html" class="footer-link">Contact Us</a>
+                    <a href="about.html" class="footer-link">About Us</a>
+                    <a href="guides.html" class="footer-link">Game Guides</a>
+                    <a href="legal.html" class="footer-link">Privacy Policy</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Weekly Updates</h4>
+                    <p style="color:var(--gray-300); font-size:0.9rem; margin-bottom:12px;">Get the latest bonus codes
+                        and game releases.</p>
+                    <form onsubmit="event.preventDefault(); alert('Subscribed!')">
+                        <input type="email" placeholder="Email address" class="newsletter-input">
+                        <button class="btn btn-primary" style="width:100%; padding:10px;">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div
+                style="border-top:1px solid rgba(255,255,255,0.1); padding-top:30px; text-align:center; color:var(--gray-500); font-size:0.85rem;">
+                <p>&copy; 2025 CasinoHub Lisboa. All rights reserved. 18+ Only.</p>
+                <p style="margin-top:8px;">This site does not offer real money gambling. All games are for entertainment
+                    purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        function toggleMenu() {
+            document.getElementById('mobileMenu').classList.toggle('open');
+        }
+
+        function toggleFaq(btn) {
+            const item = btn.closest('.faq-item');
+            const isActive = item.classList.contains('active');
+
+            // Close all
+            document.querySelectorAll('.faq-item').forEach(i => {
+                i.classList.remove('active');
+                i.querySelector('.faq-btn span:last-child').textContent = '+';
+            });
+
+            // Toggle clicked
+            if (!isActive) {
+                item.classList.add('active');
+                btn.querySelector('span:last-child').textContent = '−';
+            }
+        }
+
+        function handleLogin() {
+            alert('Demo: Login functionality would redirect to login page.');
+        }
+
+        function handleSignUp() {
+            alert('Demo: Sign Up functionality would redirect to registration page.');
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tournaments - CasinoHub Lisboa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- GLOBAL CSS (PHASE 2) --- */
+        :root {
+            --primary: #10B981;
+            --primary-dark: #059669;
+            --secondary: #3B82F6;
+            --dark: #111827;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-500: #6B7280;
+            --gray-700: #374151;
+            --gray-900: #111827;
+            --white: #FFFFFF;
+            --accent: #F59E0B;
+            --success: #10B981;
+            --radius-md: 8px;
+            --radius-lg: 16px;
+            --radius-full: 9999px;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --transition: all 0.2s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--gray-50);
+            color: var(--gray-700);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-family: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            padding: 0 20px;
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 40px 0;
+        }
+
+        h1,
+        h2 {
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .text-sm {
+            font-size: 0.875rem;
+        }
+
+        .font-bold {
+            font-weight: 700;
+        }
+
+        .text-lg {
+            font-size: 1.125rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: white;
+            border: 1px solid var(--gray-300);
+            color: var(--gray-700);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--gray-50);
+        }
+
+        .btn-link {
+            color: var(--primary);
+            padding: 0;
+        }
+
+        .btn-link:hover {
+            text-decoration: underline;
+        }
+
+        /* --- TICKER --- */
+        .ticker-bar {
+            background: var(--dark);
+            color: white;
+            padding: 8px 0;
+            font-size: 0.85rem;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .ticker-content {
+            display: inline-block;
+            animation: ticker 30s linear infinite;
+        }
+
+        @keyframes ticker {
+            0% {
+                transform: translateX(100%);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        .ticker-item {
+            margin-right: 40px;
+        }
+
+        .ticker-highlight {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--gray-200);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        .header-inner {
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--dark);
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .main-nav {
+            display: none;
+        }
+
+        .main-nav a {
+            margin: 0 16px;
+            font-weight: 500;
+            color: var(--gray-500);
+            font-size: 0.95rem;
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--primary);
+        }
+
+        .header-actions {
+            display: none;
+            gap: 12px;
+        }
+
+        .mobile-toggle {
+            display: block;
+            font-size: 24px;
+            background: none;
+            border: none;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        @media(min-width: 992px) {
+            .main-nav,
+            .header-actions {
+                display: flex;
+            }
+
+            .mobile-toggle {
+                display: none;
+            }
+        }
+
+        /* MOBILE MENU */
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            background: white;
+            z-index: 200;
+            transform: translateX(100%);
+            transition: var(--transition);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        /* TOURNAMENT CARDS */
+        .card {
+            background: white;
+            padding: 32px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--gray-200);
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        @media(min-width: 768px) {
+            .card {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .date-box {
+            background: var(--gray-100);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 80px;
+        }
+
+        .prize {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .blink {
+            animation: blink 1.5s infinite;
+            color: #DC2626;
+            font-weight: 700;
+        }
+
+        @keyframes blink {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 80px 0 30px;
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 24px;
+            font-size: 1.1rem;
+        }
+
+        .footer-link {
+            display: block;
+            color: var(--gray-300);
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .footer-link:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .newsletter-input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 12px;
+            border-radius: var(--radius-md);
+            width: 100%;
+            margin-bottom: 12px;
+            font-family: inherit;
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- LIVE TICKER -->
+    <div class="ticker-bar">
+        <div class="ticker-content">
+            <span class="ticker-item">🏆 <span class="ticker-highlight">João M.</span> just won 50,000 Coins on
+                LuckySpins!</span>
+            <span class="ticker-item">🔥 <span class="ticker-highlight">FortunaPlay PT</span> has a new 200% Bonus
+                available.</span>
+            <span class="ticker-item">🎰 New Game Alert: <span class="ticker-highlight">Mega Fire Blaze</span> added to
+                MegaSlots.</span>
+            <span class="ticker-item">💎 <span class="ticker-highlight">Maria S.</span> reached Level 5 VIP
+                status.</span>
+            <span class="ticker-item">🏆 <span class="ticker-highlight">Carlos D.</span> won the Daily
+                Tournament!</span>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="CasinoHub Lisboa" height="70" class="logo-img">
+            </a>
+
+            <nav class="main-nav">
+                <a href="index.html">Platforms</a>
+                <a href="games.html">Games</a>
+                <a href="guides.html">Guides</a>
+                <a href="news.html">News</a>
+                <a href="compare.html">Compare</a>
+                <a href="tournaments.html" class="active">Tournaments</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="btn btn-outline text-sm" onclick="handleLogin()">Log In</button>
+                <button class="btn btn-primary text-sm" onclick="handleSignUp()">Sign Up Free</button>
+            </div>
+
+            <button class="mobile-toggle" onclick="toggleMenu()">☰</button>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU OVERLAY -->
+    <div id="mobileMenu" class="mobile-menu">
+        <div style="display:flex; justify-content:space-between; margin-bottom:40px;">
+            <span class="font-bold text-lg">Menu</span>
+            <button onclick="toggleMenu()" style="font-size:24px; background:none; border:none; cursor:pointer;">&times;</button>
+        </div>
+        <a href="index.html" class="btn btn-link" style="text-align:left; font-size:1.2rem; margin-bottom:16px; display:block;">Platforms</a>
+        <a href="games.html" class="btn btn-link" style="text-align:left; font-size:1.2rem; margin-bottom:16px; display:block;">Games</a>
+        <a href="guides.html" class="btn btn-link" style="text-align:left; font-size:1.2rem; margin-bottom:16px; display:block;">Guides</a>
+        <a href="news.html" class="btn btn-link" style="text-align:left; font-size:1.2rem; margin-bottom:16px; display:block;">News</a>
+        <a href="compare.html" class="btn btn-link" style="text-align:left; font-size:1.2rem; margin-bottom:16px; display:block;">Compare</a>
+        <a href="tournaments.html" class="btn btn-link" style="text-align:left; font-size:1.2rem; margin-bottom:16px; display:block; color:var(--primary);">Tournaments</a>
+        <a href="about.html" class="btn btn-link" style="text-align:left; font-size:1.2rem; margin-bottom:16px; display:block;">About</a>
+        <a href="contact.html" class="btn btn-link" style="text-align:left; font-size:1.2rem; margin-bottom:16px; display:block;">Contact</a>
+        <div style="margin-top:auto;">
+            <button class="btn btn-primary" style="width:100%;" onclick="handleSignUp()">Sign Up Free</button>
+        </div>
+    </div>
+
+    <section class="section" style="padding: 60px 0;">
+        <div class="container">
+            <div style="margin-bottom: 50px;">
+                <h1 style="font-size: 3rem; font-weight: 800; margin-bottom: 16px; color: var(--dark);">Tournament Schedule</h1>
+                <p style="color: var(--gray-500); font-size: 1.1rem; max-width: 600px;">Compete for massive coin prizes in daily and weekly tournaments across all platforms.</p>
+            </div>
+
+            <div style="margin-bottom: 40px;">
+                <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 24px; display: flex; align-items: center; gap: 12px;">
+                    <span style="font-size: 1.5rem;">🔥</span> Live Now
+                </h2>
+                <div class="card" style="border: 2px solid var(--accent); box-shadow: 0 8px 16px rgba(245, 158, 11, 0.2); background: linear-gradient(to right, #FFFBF0, white);">
+                    <div style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap;">
+                        <div class="date-box" style="background: linear-gradient(135deg, #FEF3C7, #FDE68A); color:#B45309; box-shadow: var(--shadow-md); min-width: 100px;">
+                            <span style="font-weight:700; font-size: 0.9rem;">DEC</span><br><span
+                                style="font-size:2rem; font-weight:800; line-height: 1.2;">25</span>
+                        </div>
+                        <div style="flex: 1; min-width: 200px;">
+                            <div class="blink" style="font-size: 0.9rem; margin-bottom: 8px;">● LIVE ENDING IN 2H 15M</div>
+                            <h3 style="font-size:1.5rem; font-weight: 700; margin-bottom: 8px;">Christmas Mega Slots</h3>
+                            <p style="color:var(--gray-500); margin-bottom: 12px;">Hosted by LuckySpins • 1,234 Players</p>
+                            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                                <span class="badge" style="background: #FEF3C7; color: #B45309;">🎄 Holiday Event</span>
+                                <span class="badge" style="background: #DBEAFE; color: #1E40AF;">🎰 Slots Only</span>
+                            </div>
+                        </div>
+                        <div style="text-align: right; min-width: 180px;">
+                            <div class="prize" style="font-size: 1.5rem; margin-bottom: 12px;">1,000,000 Coins</div>
+                            <div style="font-size: 0.85rem; color: var(--gray-500); margin-bottom: 16px;">Top Prize Pool</div>
+                            <button class="btn-primary" style="width: 100%; padding: 14px 24px; font-size: 1rem;">Join Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 60px;">
+                <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 24px;">Upcoming Events</h2>
+                <div class="card">
+                    <div style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap;">
+                        <div class="date-box" style="min-width: 100px;">
+                            <span style="font-weight:700; font-size: 0.9rem;">DEC</span><br><span
+                                style="font-size:2rem; font-weight:800; line-height: 1.2;">26</span>
+                        </div>
+                        <div style="flex: 1; min-width: 200px;">
+                            <div style="color:var(--primary); font-weight:600; margin-bottom: 8px; font-size: 0.9rem;">✓ Registration Open</div>
+                            <h3 style="font-size:1.5rem; font-weight: 700; margin-bottom: 8px;">Weekend Warrior</h3>
+                            <p style="color:var(--gray-500); margin-bottom: 12px;">Hosted by FortunaPlay • Starts in 1 day</p>
+                            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                                <span class="badge" style="background: #ECFDF5; color: var(--primary);">🎯 All Games</span>
+                                <span class="badge" style="background: #F3F4F6; color: var(--gray-700);">⏰ 48h Duration</span>
+                            </div>
+                        </div>
+                        <div style="text-align: right; min-width: 180px;">
+                            <div class="prize" style="font-size: 1.3rem; margin-bottom: 12px;">500,000 Coins</div>
+                            <div style="font-size: 0.85rem; color: var(--gray-500); margin-bottom: 16px;">Prize Pool</div>
+                            <button class="btn-outline" style="width: 100%; padding: 12px 24px;">Remind Me</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap;">
+                        <div class="date-box" style="min-width: 100px;">
+                            <span style="font-weight:700; font-size: 0.9rem;">DEC</span><br><span
+                                style="font-size:2rem; font-weight:800; line-height: 1.2;">31</span>
+                        </div>
+                        <div style="flex: 1; min-width: 200px;">
+                            <div style="color:var(--gray-500); font-weight:600; margin-bottom: 8px; font-size: 0.9rem;">⏳ Starting Soon</div>
+                            <h3 style="font-size:1.5rem; font-weight: 700; margin-bottom: 8px;">New Year's Bash</h3>
+                            <p style="color:var(--gray-500); margin-bottom: 12px;">Hosted by MegaSlots • Starts in 6 days</p>
+                            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                                <span class="badge" style="background: #FEF3C7; color: #B45309;">🎆 Mega Event</span>
+                                <span class="badge" style="background: #DBEAFE; color: #1E40AF;">🏆 Biggest Prize</span>
+                            </div>
+                        </div>
+                        <div style="text-align: right; min-width: 180px;">
+                            <div class="prize" style="font-size: 1.5rem; margin-bottom: 12px;">5,000,000 Coins</div>
+                            <div style="font-size: 0.85rem; color: var(--gray-500); margin-bottom: 16px;">Mega Prize Pool</div>
+                            <button class="btn-outline" style="width: 100%; padding: 12px 24px;">Remind Me</button>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="logo" style="color:white; margin-bottom:24px; display:inline-block;">
+                        <img src="images/logo.png" alt="CasinoHub Lisboa" height="60" class="logo-img">
+                    </a>
+                    <p style="color:var(--gray-300); font-size:0.9rem; margin-bottom:24px;">
+                        The #1 destination for Portuguese players looking for safe, fun, and free demo casino
+                        entertainment.
+                    </p>
+                    <div style="display:flex; gap:16px;">
+                        <span style="opacity:0.6; cursor:pointer;">🐦</span>
+                        <span style="opacity:0.6; cursor:pointer;">📸</span>
+                        <span style="opacity:0.6; cursor:pointer;">📘</span>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <a href="index.html" class="footer-link">Top Platforms</a>
+                    <a href="games.html" class="footer-link">Free Slots</a>
+                    <a href="tournaments.html" class="footer-link">Tournaments</a>
+                    <a href="compare.html" class="footer-link">Comparison Tool</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="contact.html" class="footer-link">Contact Us</a>
+                    <a href="about.html" class="footer-link">About Us</a>
+                    <a href="guides.html" class="footer-link">Game Guides</a>
+                    <a href="legal.html" class="footer-link">Privacy Policy</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Weekly Updates</h4>
+                    <p style="color:var(--gray-300); font-size:0.9rem; margin-bottom:12px;">Get the latest bonus codes
+                        and game releases.</p>
+                    <form onsubmit="event.preventDefault(); alert('Subscribed!')">
+                        <input type="email" placeholder="Email address" class="newsletter-input">
+                        <button class="btn btn-primary" style="width:100%; padding:10px;">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div
+                style="border-top:1px solid rgba(255,255,255,0.1); padding-top:30px; text-align:center; color:var(--gray-500); font-size:0.85rem;">
+                <p>&copy; 2025 CasinoHub Lisboa. All rights reserved. 18+ Only.</p>
+                <p style="margin-top:8px;">This site does not offer real money gambling. All games are for entertainment
+                    purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        function toggleMenu() {
+            document.getElementById('mobileMenu').classList.toggle('open');
+        }
+
+        function handleLogin() {
+            alert('Demo: Login functionality would redirect to login page.');
+        }
+
+        function handleSignUp() {
+            alert('Demo: Sign Up functionality would redirect to registration page.');
+        }
+    </script>
+</body>
+
+</html>
